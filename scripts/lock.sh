@@ -16,7 +16,7 @@ if ! declare -F log >/dev/null; then
     local level="$1"; shift
     local baris
     baris="$(date '+%Y-%m-%d %H:%M:%S') [$level] [$NAMA] $*"
-    if [ "$level" = "ERROR" ]; then echo "$baris" >&2; else echo "$baris"; fi
+    echo "$baris" >&2
     mkdir -p "$(dirname "$LOG_FILE")" 2>/dev/null
     echo "$baris" >> "$LOG_FILE" 2>/dev/null
   }
