@@ -6,3 +6,39 @@ exit status: 0
 exit status: 4
 
 (kondisi uji dibersihkan)
+=== 2026-11-29 · integrasi (branch integrasi/a3-verifikasi) ===
+Arsip uji: backup_siakad_20261129_183028.tar.gz
+
+[A3-P1] Verifikasi arsip asli (harapan: exit 0)
+perintah: ./scripts/verifikasi.sh "$ARSIP" "$ARSIP.sha256"
+2026-11-29 18:41:02 [INFO] [verifikasi.sh] Integritas valid (checksum cocok): backup_siakad_20261129_183028.tar.gz
+exit status: 0
+
+[A3-N1] Verifikasi arsip yang diubah (harapan: exit 4)
+perintah: ./scripts/verifikasi.sh "$RUSAK/$NAMA_ARSIP"
+2026-11-29 18:41:09 [ERROR] [verifikasi.sh] Checksum tidak cocok / arsip berpotensi berubah: backup_siakad_20261129_183028.tar.gz
+exit status: 4
+
+[A3-N2] Manifest menunjuk arsip lain (harapan: exit 4)
+perintah: ./scripts/verifikasi.sh "$BEDA/arsip_diminta.tar.gz" "$BEDA/arsip_diminta.tar.gz.sha256"
+2026-11-29 18:41:17 [ERROR] [verifikasi.sh] Manifest merujuk arsip lain (arsip_lain.tar.gz), bukan arsip_diminta.tar.gz
+exit status: 4
+
+[A3-N3] Manifest hilang (harapan: exit 2)
+perintah: ./scripts/verifikasi.sh "$ARSIP" "$UJI/tidak-ada.sha256"
+2026-11-29 18:41:25 [ERROR] [verifikasi.sh] File checksum tidak ada atau tidak dapat dibaca: /tmp/tmp.R4Bu2WWzFn/tidak-ada.sha256
+exit status: 2
+
+[A3-N4] Manifest dua baris (harapan: exit 4)
+perintah: ./scripts/verifikasi.sh "$ARSIP" "$UJI/dua.sha256"
+2026-11-29 18:41:29 [ERROR] [verifikasi.sh] Manifest harus berisi tepat satu baris: /tmp/tmp.R4Bu2WWzFn/dua.sha256
+exit status: 4
+
+[A3-N5] Manifest tidak terbaca (harapan: exit 2)
+perintah: ./scripts/verifikasi.sh "$ARSIP" "$UJI/tak-terbaca.sha256"
+2026-11-29 18:41:34 [ERROR] [verifikasi.sh] File checksum tidak ada atau tidak dapat dibaca: /tmp/tmp.R4Bu2WWzFn/tak-terbaca.sha256
+exit status: 2
+
+Catatan integrasi (bukan A3): scripts/backup.sh exit 0 dan mencetak path arsip,
+tetapi tidak menghasilkan <arsip>.sha256 di folder tujuan. Manifest pada uji di
+atas dibuat manual sesuai kontrak. Perlu diperbaiki A2.
