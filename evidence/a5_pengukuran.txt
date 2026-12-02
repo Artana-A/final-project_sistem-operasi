@@ -1,0 +1,9 @@
+Spesifikasi VM:
+- OS: Ubuntu 26.04 LTS (resolute)
+
+- vCPU: 1
+- RAM: 1.6 GiB (Swap 2.0 GiB)
+
+Hasil Pengukuran (GNU time):
+1. Sumber kecil (12K): Durasi =0.36 s | CPU=95% | Max RSS=8788 KiB (exit=0)
+2. Sumber besar (201M): Durasi=9.16 s | CPU=97% | Max RSS=8804 KiB (exit=0)

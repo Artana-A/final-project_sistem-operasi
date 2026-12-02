@@ -1,0 +1,4 @@
+2026-12-02 11:47:57 [INFO] [validasi.sh] validasi OK: sumber=/tmp/tmp.Cb6YCKz6MC/sumber tujuan=/home/shabrina/pso-data/backup
+2026-12-02 11:47:57 [ERROR] [backup.sh] lock aktif, proses backup lain sedang berjalan (exit 6)
+Exit proses kedua: 6
+Exit proses pertama: 0
