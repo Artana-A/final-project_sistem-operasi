@@ -1,0 +1,13 @@
+8839231ca3105e73e52b9ceb14495b2a94c5886947b613199c997ad24dfec4d8  output/laporan.txt
+2026-11-29 11:06:30 [INFO] [docker_laporan.sh] [BACA] container (alpine:3.20) membaca laporan via bind mount read-only
+# Laporan Backup SIAKAD Dummy: waktu | status | exit | arsip | verifikasi | ukuran | keterangan
+2026-11-29 08:46:40 | BERHASIL | exit=0 | tidak-ada.tar.gz (tidak ditemukan) | COCOK | - | uji
+2026-11-29 08:46:40 | GAGAL | exit=4 | - | GAGAL | - | checksum tidak cocok
+2026-11-29 08:46:41 | GAGAL | exit=6 | - | BELUM DIJALANKAN | - | lock aktif
+2026-11-29 11:06:32 [INFO] [docker_laporan.sh] [TULIS] container mencoba menulis ke mount read-only (harus ditolak)
+pesan container: sh: can't create /data/laporan.txt: Read-only file system
+2026-11-29 11:06:33 [INFO] [docker_laporan.sh] penulisan DITOLAK read-only (exit container=1), checksum laporan.txt tidak berubah
+Exit uji Docker: 0
+8839231ca3105e73e52b9ceb14495b2a94c5886947b613199c997ad24dfec4d8  output/laporan.txt
+2026-11-29 11:06:33 [ERROR] [docker_laporan.sh] image alpine:tidak-ada belum diunduh, jalankan: docker pull alpine:tidak-ada (exit 1)
+Exit image tidak ada: 1
