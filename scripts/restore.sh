@@ -1,36 +1,38 @@
 #!/usr/bin/env bash
 # restore.sh - Pemulihan data dari arsip backup (Anggota 4 - Tracy)
-# Pemakaian: restore.sh <file_arsip.tar.gz> [folder tujuan]
+# Pemakaian: restore.sh <file_arsip.tar.gz> [folder_tujuan]
 #            folder_tujuan default: ~/pso-data/restore_test
-# Exit: 0 = berhasil, 2 = arsip/parameter tidak valid,
-#	3 = tujuan tidak dapat ditulis,
-#	5 = arsip rusak/berubah, restore ditolak
+# Exit: 0 = berhasil
+#       1 = kegagalan operasional (mis. verifikasi.sh tidak ada)
+#       2 = argumen/arsip tidak valid
+#       3 = tujuan tidak dapat ditulis
+#       5 = restore ditolak (integritas/keterbacaan gagal) atau ekstrak gagal
 
 NAMA="restore.sh"
-DIR_SKRIP="$(cd "$(dirname "$BASH_SOURCE[0]")" && pwd)"
+DIR_SKRIP="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 LOG_FILE="${LOG_FILE:-$DIR_SKRIP/../output/backup.log}"
 
 # Catat pesan ke layar dan ke log
 log() {
-	local level="$1"; shift
-	local baris
-	baris="$(date '+%Y-%m-%d %H:%M:%S') [$level] [$NAMA] $*"
-	if [ "$level" = "ERROR" ]; then echo "$baris" >&2; else echo "$baris"; fi
-	mkdir -p "$(dirname "$LOG_FILE")" 2>/dev/null
-	echo "$baris" >> "$LOG_FILE" 2>/dev/null
+  local level="$1"; shift
+  local baris
+  baris="$(date '+%Y-%m-%d %H:%M:%S') [$level] [$NAMA] $*"
+  if [ "$level" = "ERROR" ]; then echo "$baris" >&2; else echo "$baris"; fi
+  mkdir -p "$(dirname "$LOG_FILE")" 2>/dev/null
+  echo "$baris" >> "$LOG_FILE" 2>/dev/null
 }
 
-# Gagal <kode_exit> <pesan>
+# gagal <kode_exit> <pesan>
 gagal() {
-local kode="$1"; shift
-log ERROR "$* (exit $kode)"
-exit "$kode"
+  local kode="$1"; shift
+  log ERROR "$* (exit $kode)"
+  exit "$kode"
 }
 
-#----1.Validasi Parameter
+#---- 1. Validasi parameter
 if [ "$#" -lt 1 ] || [ "$#" -gt 2 ]; then
-	echo "Pemakaian: $0 <file_arsip.tar.gz> [folder_tujuan]" >&2
-	gagal 2 "Jumlah parameter salah: diterima $#, seharusnya 1 atau 2"
+  echo "Pemakaian: $0 <file_arsip.tar.gz> [folder_tujuan]" >&2
+  gagal 2 "Jumlah parameter salah: diterima $#, seharusnya 1 atau 2"
 fi
 
 ARSIP="$1"
@@ -40,28 +42,32 @@ TUJUAN="${2:-$HOME/pso-data/restore_test}"
 [ -e "$ARSIP" ] || gagal 2 "arsip tidak ditemukan: $ARSIP"
 [ -f "$ARSIP" ] || gagal 2 "arsip bukan file: $ARSIP"
 
-#----2. Verifikasi arsip SEBELUM Restore
-DIR_ARSIP="$(cd "$(dirname "$ARSIP")" && pwd)"
+#---- 2. Verifikasi arsip SEBELUM restore (lewat verifikasi.sh milik A3)
 NAMA_ARSIP="$(basename "$ARSIP")"
+VERIFIKASI="$DIR_SKRIP/verifikasi.sh"
 
-[ -f "$DIR_ARSIP/$NAMA_ARSIP.sha256" ] \
-  || gagal 5 "File checksum tidak ditemukan, restore ditolak: $NAMA_ARSIP.sha256"
+[ -x "$VERIFIKASI" ] || gagal 1 "verifikasi.sh tidak ditemukan atau tidak dapat dijalankan: $VERIFIKASI"
 
-if ! (cd "$DIR_ARSIP" && sha256sum -c "$NAMA_ARSIP.sha256" > /dev/null 2>&1); then
-	gagal 5 "Checksum tidak cocok, arsip rusak/berubah, restore ditolak: $NAMA_ARSIP"
-fi
+"$VERIFIKASI" "$ARSIP"
+KODE_VERIF=$?
+case "$KODE_VERIF" in
+  0) ;;
+  4) gagal 5 "Checksum tidak cocok, arsip rusak/berubah, restore ditolak: $NAMA_ARSIP" ;;
+  2) gagal 5 "File checksum tidak tersedia, restore ditolak: $NAMA_ARSIP" ;;
+  *) gagal 5 "Verifikasi gagal (kode $KODE_VERIF), restore ditolak: $NAMA_ARSIP" ;;
+esac
 
 if ! tar -tzf "$ARSIP" >/dev/null 2>&1; then
-	gagal 5 "Isi arsip tidak bisa dibaca, restore ditolak: $NAMA_ARSIP"
+  gagal 5 "Isi arsip tidak bisa dibaca, restore ditolak: $NAMA_ARSIP"
 fi
 
-#-----3. Cek folder tujuan
+#---- 3. Cek folder tujuan
 mkdir -p "$TUJUAN" 2>/dev/null
 if [ ! -d "$TUJUAN" ] || [ ! -w "$TUJUAN" ]; then
-	gagal 3 "Tujuan tidak dapat ditulis: $TUJUAN"
-fi 
+  gagal 3 "Tujuan tidak dapat ditulis: $TUJUAN"
+fi
 
-#-----4. Restore
+#---- 4. Restore
 if tar -xzf "$ARSIP" -C "$TUJUAN"; then
   log INFO "Restore OK: arsip=$NAMA_ARSIP tujuan=$TUJUAN"
   exit 0
