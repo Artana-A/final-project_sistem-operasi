@@ -19,10 +19,12 @@ log() {
   echo "$baris" >> "$LOG_FILE" 2>/dev/null || true
 }
 
+# Format baru laporan.sh: <BERHASIL|GAGAL> <exit_status> <arsip_atau_-> <status_verifikasi> <keterangan>
 catat_laporan() {
-  local status="$1" kode="$2" arsip="$3" ket="$4"
+  local status="$1" kode="$2" arsip="$3" status_ver="$4" ket="$5"
+  local target_arsip="${arsip:-"-"}"
   if [ -x "$DIR_SKRIP/laporan.sh" ]; then
-    "$DIR_SKRIP/laporan.sh" "$status" "$kode" "$arsip" "$ket" >&2 || \
+    "$DIR_SKRIP/laporan.sh" "$status" "$kode" "$target_arsip" "$status_ver" "$ket" >&2 || \
       log WARN "gagal mencatat ke laporan.sh (kode utama tetap $kode)"
   fi
 }
@@ -30,7 +32,7 @@ catat_laporan() {
 # 1. Hitung path default & cek jumlah argumen
 if [ "$#" -gt 2 ]; then
   log ERROR "jumlah parameter salah: diterima $#, maksimal 2 (exit 2)"
-  catat_laporan "GAGAL" 2 "" "jumlah parameter salah"
+  catat_laporan "GAGAL" 2 "-" "BELUM DIJALANKAN" "jumlah parameter salah"
   exit 2
 fi
 
@@ -42,11 +44,11 @@ TUJUAN="${2:-$HOME/pso-data/backup}"
 RC_VAL=$?
 if [ "$RC_VAL" -ne 0 ]; then
   log ERROR "validasi gagal dengan kode $RC_VAL"
-  catat_laporan "GAGAL" "$RC_VAL" "" "validasi input gagal"
+  catat_laporan "GAGAL" "$RC_VAL" "-" "BELUM DIJALANKAN" "validasi input gagal"
   exit "$RC_VAL"
 fi
 
-# 3. Ambil lock (Anggota 5) - dalam subshell jika gagal agar tetap bisa lapor atau langsung exit
+# 3. Ambil lock (Anggota 5)
 if [ -f "$DIR_SKRIP/lock.sh" ]; then
   # shellcheck source=/dev/null
   source "$DIR_SKRIP/lock.sh"
@@ -59,7 +61,7 @@ fi
 # 4. Cek izin tulis tujuan & buat arsip + manifest secara atomik
 if [ ! -w "$TUJUAN" ] || [ ! -x "$TUJUAN" ]; then
   log ERROR "tujuan tidak dapat ditulis: $TUJUAN (exit 3)"
-  catat_laporan "GAGAL" 3 "" "tujuan tidak dapat ditulis"
+  catat_laporan "GAGAL" 3 "-" "BELUM DIJALANKAN" "tujuan tidak dapat ditulis"
   exit 3
 fi
 
@@ -68,11 +70,10 @@ umask 077
 TMP_DIR="$(mktemp -d "$TUJUAN/.tmp_backup.XXXXXX" 2>/dev/null)"
 if [ -z "$TMP_DIR" ] || [ ! -d "$TMP_DIR" ]; then
   log ERROR "gagal membuat direktori sementara di $TUJUAN (exit 3)"
-  catat_laporan "GAGAL" 3 "" "gagal membuat direktori sementara"
+  catat_laporan "GAGAL" 3 "-" "BELUM DIJALANKAN" "gagal membuat direktori sementara"
   exit 3
 fi
 
-# Pastikan folder sementara selalu dibersihkan saat keluar/gagal
 cleanup() {
   [ -n "${TMP_DIR:-}" ] && [ -d "$TMP_DIR" ] && rm -rf "$TMP_DIR"
 }
@@ -83,18 +84,17 @@ NAMA_ARSIP="backup_siakad_${TIMESTAMP}.tar.gz"
 TMP_ARSIP="$TMP_DIR/$NAMA_ARSIP"
 TMP_MANIFEST="$TMP_DIR/${NAMA_ARSIP}.sha256"
 
-# Kumpulkan folder yang ada di dalam $SUMBER (mendukung 3 folder dummy maupun isi lainnya)
 mapfile -t ITEM_SUMBER < <(ls -A "$SUMBER")
 if ! tar -czf "$TMP_ARSIP" -C "$SUMBER" "${ITEM_SUMBER[@]}" 2>/dev/null; then
   log ERROR "gagal membuat arsip tar di $TMP_ARSIP (exit 3)"
-  catat_laporan "GAGAL" 3 "" "gagal kompresi tar"
+  catat_laporan "GAGAL" 3 "-" "BELUM DIJALANKAN" "gagal kompresi tar"
   exit 3
 fi
 
 # Buat manifest dari dalam TMP_DIR agar hanya berisi nama file tanpa path folder
 if ! (cd "$TMP_DIR" && sha256sum "$NAMA_ARSIP" > "${NAMA_ARSIP}.sha256"); then
   log ERROR "gagal membuat manifest sha256 (exit 3)"
-  catat_laporan "GAGAL" 3 "" "gagal membuat manifest"
+  catat_laporan "GAGAL" 3 "-" "BELUM DIJALANKAN" "gagal membuat manifest"
   exit 3
 fi
 
@@ -105,7 +105,7 @@ MANIFEST_FINAL="$TUJUAN/${NAMA_ARSIP}.sha256"
 if ! mv "$TMP_ARSIP" "$ARSIP_FINAL" || ! mv "$TMP_MANIFEST" "$MANIFEST_FINAL"; then
   rm -f "$ARSIP_FINAL" "$MANIFEST_FINAL"
   log ERROR "gagal memindahkan arsip/manifest ke $TUJUAN (exit 3)"
-  catat_laporan "GAGAL" 3 "" "gagal publikasi arsip ke tujuan"
+  catat_laporan "GAGAL" 3 "-" "BELUM DIJALANKAN" "gagal publikasi arsip ke tujuan"
   exit 3
 fi
 
@@ -114,14 +114,14 @@ fi
 RC_VER=$?
 if [ "$RC_VER" -ne 0 ]; then
   log ERROR "verifikasi pasca-backup gagal dengan kode $RC_VER"
-  catat_laporan "GAGAL" "$RC_VER" "$ARSIP_FINAL" "verifikasi=GAGAL"
+  catat_laporan "GAGAL" "$RC_VER" "$ARSIP_FINAL" "GAGAL" "checksum tidak cocok"
   exit "$RC_VER"
 fi
 
 # 6. Catat laporan sukses & keluarkan path arsip ke stdout
 UKURAN="$(du -h "$ARSIP_FINAL" | cut -f1)"
 log INFO "Arsip dan manifest berhasil dibuat & terverifikasi: $ARSIP_FINAL ($UKURAN)"
-catat_laporan "BERHASIL" 0 "$ARSIP_FINAL" "verifikasi=COCOK"
+catat_laporan "BERHASIL" 0 "$ARSIP_FINAL" "COCOK" "backup dan verifikasi selesai"
 
 echo "$ARSIP_FINAL"
 exit 0
