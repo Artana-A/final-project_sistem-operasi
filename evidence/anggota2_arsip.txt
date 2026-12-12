@@ -1,34 +1,41 @@
-=== T-A2-P1 (+) Pembuatan Arsip, Manifest, Verifikasi & Laporan ===
-2026-11-29 21:23:25 [INFO] [validasi.sh] validasi OK: sumber=/tmp/tmp.7U19cuHOjs/sumber tujuan=/tmp/tmp.7U19cuHOjs/backup
-2026-11-29 21:23:25 [INFO] [backup.sh] lock diperoleh: /tmp/tmp.7U19cuHOjs/backup.lock
-2026-11-29 21:23:25 [INFO] [verifikasi.sh] Integritas valid (checksum cocok): backup_siakad_20261129_212325.tar.gz
-2026-11-29 21:23:25 [INFO] [backup.sh] Arsip dan manifest berhasil dibuat & terverifikasi: /tmp/tmp.7U19cuHOjs/backup/backup_siakad_20261129_212325.tar.gz (4.0K)
-2026-11-29 21:23:25 [INFO] [laporan.sh] laporan dicatat: BERHASIL exit=0 arsip=backup_siakad_20261129_212325.tar.gz
-Exit backup: 0
+[A2-P1] Backup valid menghasilkan arsip, manifest, dan laporan
+2026-11-29 23:30:50 [INFO] [validasi.sh] validasi OK: sumber=/tmp/tmp.1DRLyuu7y8/sumber tujuan=/tmp/tmp.1DRLyuu7y8/backup
+2026-11-29 23:30:50 [INFO] [backup.sh] lock diperoleh: /tmp/tmp.1DRLyuu7y8/backup.lock
+2026-11-29 23:30:50 [INFO] [verifikasi.sh] Integritas valid (checksum cocok): backup_siakad_20261129_233050_LDLdYQ.tar.gz
+2026-11-29 23:30:50 [INFO] [backup.sh] Arsip dan manifest berhasil dibuat & terverifikasi: /tmp/tmp.1DRLyuu7y8/backup/backup_siakad_20261129_233050_LDLdYQ.tar.gz (4.0K)
+2026-11-29 23:30:50 [INFO] [laporan.sh] laporan dicatat: BERHASIL exit=0 arsip=backup_siakad_20261129_233050_LDLdYQ.tar.gz
+data.txt
+b536805af0a5029abceadc84c7f665a3704d7b61f409a02e8c4752a2f219bdb3  backup_siakad_20261129_233050_LDLdYQ.tar.gz
+2026-11-29 23:30:50 [INFO] [verifikasi.sh] Integritas valid (checksum cocok): backup_siakad_20261129_233050_LDLdYQ.tar.gz
+2026-11-29 23:30:50 | BERHASIL | exit=0 | backup_siakad_20261129_233050_LDLdYQ.tar.gz | COCOK | 141 B | backup dan verifikasi selesai
+LULUS A2-P1
 
-=== Keluaran stdout, tar -tzf, dan manifest .sha256 ===
-/tmp/tmp.7U19cuHOjs/backup/backup_siakad_20261129_212325.tar.gz
-db/
-db/dump.sql
-nginx_dummy/
-nginx_dummy/nginx.conf
-siakad_dummy/
-siakad_dummy/index.html
-b6303524cd4c421f3de5a7f52fa814a208372f1216584375ea9a986e8fec333b  backup_siakad_20261129_212325.tar.gz
+[A2-P2] Backup kedua menjaga arsip dan manifest pertama
+2026-11-29 23:30:51 [INFO] [validasi.sh] validasi OK: sumber=/tmp/tmp.1DRLyuu7y8/sumber tujuan=/tmp/tmp.1DRLyuu7y8/backup
+2026-11-29 23:30:51 [INFO] [backup.sh] lock diperoleh: /tmp/tmp.1DRLyuu7y8/backup.lock
+2026-11-29 23:30:51 [INFO] [verifikasi.sh] Integritas valid (checksum cocok): backup_siakad_20261129_233051_3rLlKc.tar.gz
+2026-11-29 23:30:51 [INFO] [backup.sh] Arsip dan manifest berhasil dibuat & terverifikasi: /tmp/tmp.1DRLyuu7y8/backup/backup_siakad_20261129_233051_3rLlKc.tar.gz (4.0K)
+2026-11-29 23:30:51 [INFO] [laporan.sh] laporan dicatat: BERHASIL exit=0 arsip=backup_siakad_20261129_233051_3rLlKc.tar.gz
+/tmp/tmp.1DRLyuu7y8/backup/backup_siakad_20261129_233050_LDLdYQ.tar.gz: OK
+/tmp/tmp.1DRLyuu7y8/backup/backup_siakad_20261129_233050_LDLdYQ.tar.gz.sha256: OK
+2026-11-29 23:30:51 [INFO] [verifikasi.sh] Integritas valid (checksum cocok): backup_siakad_20261129_233051_3rLlKc.tar.gz
+LULUS A2-P2
 
-=== T-A2-N1 (-) Tujuan Read-Only (chmod 500) ===
-2026-11-29 21:23:43 [INFO] [validasi.sh] validasi OK: sumber=/tmp/tmp.7U19cuHOjs/sumber tujuan=/tmp/tmp.7U19cuHOjs/tujuan-readonly
-2026-11-29 21:23:43 [INFO] [backup.sh] lock diperoleh: /tmp/tmp.7U19cuHOjs/backup.lock
-2026-11-29 21:23:43 [ERROR] [backup.sh] tujuan tidak dapat ditulis: /tmp/tmp.7U19cuHOjs/tujuan-readonly (exit 3)
-2026-11-29 21:23:43 [INFO] [laporan.sh] laporan dicatat: GAGAL exit=3 arsip=-
-Exit tujuan tidak dapat ditulis: 3
+[A2-N1] Tujuan tanpa izin tulis
+2026-11-29 23:30:51 [INFO] [validasi.sh] validasi OK: sumber=/tmp/tmp.1DRLyuu7y8/sumber tujuan=/tmp/tmp.1DRLyuu7y8/tujuan-ro
+2026-11-29 23:30:51 [INFO] [backup.sh] lock diperoleh: /tmp/tmp.1DRLyuu7y8/backup.lock
+2026-11-29 23:30:51 [ERROR] [backup.sh] tujuan tidak dapat ditulis: /tmp/tmp.1DRLyuu7y8/tujuan-ro (exit 3)
+2026-11-29 23:30:51 [INFO] [laporan.sh] laporan dicatat: GAGAL exit=3 arsip=- (tidak ditemukan)
+Exit aktual: 3 | Harapan: 3
+2026-11-29 23:30:51 | GAGAL | exit=3 | - (tidak ditemukan) | BELUM DIJALANKAN | - | tujuan tidak dapat ditulis
+LULUS A2-N1
 
-=== T-A2-N2 (-) Integrasi Validasi A1 (Sumber Tidak Ada) ===
-2026-11-29 21:23:58 [ERROR] [validasi.sh] sumber tidak ditemukan: /tmp/tmp.7U19cuHOjs/sumber-tidak-ada (exit 2)
-2026-11-29 21:23:58 [ERROR] [backup.sh] validasi gagal dengan kode 2
-2026-11-29 21:23:58 [INFO] [laporan.sh] laporan dicatat: GAGAL exit=2 arsip=-
-Exit backup: 2
+[A2-N2] Sumber tidak ditemukan
+2026-11-29 23:30:51 [ERROR] [validasi.sh] sumber tidak ditemukan: /tmp/tmp.1DRLyuu7y8/sumber-tidak-ada (exit 2)
+2026-11-29 23:30:51 [ERROR] [backup.sh] validasi gagal dengan kode 2
+2026-11-29 23:30:51 [INFO] [laporan.sh] laporan dicatat: GAGAL exit=2 arsip=- (tidak ditemukan)
+Exit aktual: 2 | Harapan: 2
+2026-11-29 23:30:51 | GAGAL | exit=2 | - (tidak ditemukan) | BELUM DIJALANKAN | - | validasi input gagal
+LULUS A2-N2
 
-=== Isi laporan.txt ===
-# Laporan Backup SIAKAD Dummy: waktu | status | exit | arsip | ukuran | keterangan
-2026-11-29 21:23:25 | BERHASIL | exit=0 | backup_siakad_20261129_212325.tar.gz | 315 B | verifikasi=COCOK
+Ringkasan A2: 4 skenario lulus.
