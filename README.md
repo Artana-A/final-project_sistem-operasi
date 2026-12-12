@@ -5,7 +5,7 @@ Proyek Akhir Sistem Operasi dan Praktikum Sistem Operasi, S1 Sistem Informasi, U
 **Kasus:** Pemulihan Web Sistem Informasi Akademik (SIAKAD)
 
 ## Pengenalan
-Data pada Sistem Informasi Akademik (SIAKAD)—meliputi berkas aplikasi, konfigurasi layanan web, dan data basis data—perlu dijaga ketersediaan dan integritasnya dari risiko kehilangan, perubahan tidak disengaja, maupun kerusakan. Tanpa prosedur pencadangan yang teratur dan terverifikasi, proses pemulihan berisiko mengembalikan data yang tidak lengkap atau rusak.
+Data pada Sistem Informasi Akademik (SIAKAD) meliputi berkas aplikasi, konfigurasi layanan web, dan data basis data, perlu dijaga ketersediaan dan integritasnya dari risiko kehilangan, perubahan tidak disengaja, maupun kerusakan. Tanpa prosedur pencadangan yang teratur dan terverifikasi, proses pemulihan berisiko mengembalikan data yang tidak lengkap atau rusak.
 
 Proyek ini mengembangkan sistem otomasi *backup* dan pemulihan data berbasis *shell script* (Bash) pada Linux yang dilengkapi dengan:
 - Validasi parameter, eksistensi direktori, dan hak akses sebelum eksekusi.
