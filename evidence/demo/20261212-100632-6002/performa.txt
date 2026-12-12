@@ -1,0 +1,21 @@
+
+=== performa | c6ce180c05b6904debaf9e595e2839e6daf3865b ===
+Data dummy siap di /home/shabrina/final-project_sistem-operasi/output/demo/20261212-100632-6002/performa/pso-data
+28K	sumber
+2026-12-12 10:06:34 [INFO] [validasi.sh] validasi OK: sumber=/home/shabrina/final-project_sistem-operasi/output/demo/20261212-100632-6002/performa/sumber tujuan=/home/shabrina/final-project_sistem-operasi/output/demo/20261212-100632-6002/performa/backup
+2026-12-12 10:06:34 [INFO] [backup.sh] lock diperoleh: /home/shabrina/final-project_sistem-operasi/output/demo/20261212-100632-6002/performa/output/backup.lock
+2026-12-12 10:06:34 [INFO] [verifikasi.sh] Integritas valid (checksum cocok): backup_siakad_20261212_100634_aWuVt8.tar.gz
+2026-12-12 10:06:34 [INFO] [backup.sh] Arsip dan manifest berhasil dibuat & terverifikasi: /home/shabrina/final-project_sistem-operasi/output/demo/20261212-100632-6002/performa/backup/backup_siakad_20261212_100634_aWuVt8.tar.gz (4.0K)
+2026-12-12 10:06:34 [INFO] [laporan.sh] laporan dicatat: BERHASIL exit=0 arsip=backup_siakad_20261212_100634_aWuVt8.tar.gz
+/home/shabrina/final-project_sistem-operasi/output/demo/20261212-100632-6002/performa/backup/backup_siakad_20261212_100634_aWuVt8.tar.gz
+Durasi=0.52 s | CPU=93% | Max RSS=8864 KiB
+Exit ukur: 0
+65M	besar
+2026-12-12 10:06:34 [INFO] [validasi.sh] validasi OK: sumber=/home/shabrina/final-project_sistem-operasi/output/demo/20261212-100632-6002/performa/besar tujuan=/home/shabrina/final-project_sistem-operasi/output/demo/20261212-100632-6002/performa/backup
+2026-12-12 10:06:34 [INFO] [backup.sh] lock diperoleh: /home/shabrina/final-project_sistem-operasi/output/demo/20261212-100632-6002/performa/output/backup.lock
+2026-12-12 10:06:38 [INFO] [verifikasi.sh] Integritas valid (checksum cocok): backup_siakad_20261212_100634_V9yMYb.tar.gz
+2026-12-12 10:06:38 [INFO] [backup.sh] Arsip dan manifest berhasil dibuat & terverifikasi: /home/shabrina/final-project_sistem-operasi/output/demo/20261212-100632-6002/performa/backup/backup_siakad_20261212_100634_V9yMYb.tar.gz (65M)
+2026-12-12 10:06:39 [INFO] [laporan.sh] laporan dicatat: BERHASIL exit=0 arsip=backup_siakad_20261212_100634_V9yMYb.tar.gz
+/home/shabrina/final-project_sistem-operasi/output/demo/20261212-100632-6002/performa/backup/backup_siakad_20261212_100634_V9yMYb.tar.gz
+Durasi=4.52 s | CPU=92% | Max RSS=8640 KiB
+Exit ukur: 0

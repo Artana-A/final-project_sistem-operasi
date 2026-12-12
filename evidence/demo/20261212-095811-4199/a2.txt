@@ -1,0 +1,46 @@
+
+=== a2 | c6ce180c05b6904debaf9e595e2839e6daf3865b ===
+$ bash tests/anggota2_arsip.sh
+[A2-P1] Backup valid menghasilkan arsip, manifest, dan laporan
+2026-12-12 09:58:12 [INFO] [validasi.sh] validasi OK: sumber=/tmp/tmp.CpI28Ph1l2/sumber tujuan=/tmp/tmp.CpI28Ph1l2/backup
+2026-12-12 09:58:13 [INFO] [backup.sh] lock diperoleh: /tmp/tmp.CpI28Ph1l2/backup.lock
+2026-12-12 09:58:13 [INFO] [verifikasi.sh] Integritas valid (checksum cocok): backup_siakad_20261212_095813_srA4vv.tar.gz
+2026-12-12 09:58:13 [INFO] [backup.sh] Arsip dan manifest berhasil dibuat & terverifikasi: /tmp/tmp.CpI28Ph1l2/backup/backup_siakad_20261212_095813_srA4vv.tar.gz (4.0K)
+2026-12-12 09:58:13 [INFO] [laporan.sh] laporan dicatat: BERHASIL exit=0 arsip=backup_siakad_20261212_095813_srA4vv.tar.gz
+data.txt
+9f9d7dc031ad68e0791397867186fb70b7ba454a6ffffdb42c647ecf1ad670b5  backup_siakad_20261212_095813_srA4vv.tar.gz
+2026-12-12 09:58:13 [INFO] [verifikasi.sh] Integritas valid (checksum cocok): backup_siakad_20261212_095813_srA4vv.tar.gz
+2026-12-12 09:58:13 | BERHASIL | exit=0 | backup_siakad_20261212_095813_srA4vv.tar.gz | COCOK | 145 B | backup dan verifikasi selesai
+LULUS A2-P1
+
+[A2-P2] Backup kedua menjaga arsip dan manifest pertama
+2026-12-12 09:58:13 [INFO] [validasi.sh] validasi OK: sumber=/tmp/tmp.CpI28Ph1l2/sumber tujuan=/tmp/tmp.CpI28Ph1l2/backup
+2026-12-12 09:58:13 [INFO] [backup.sh] lock diperoleh: /tmp/tmp.CpI28Ph1l2/backup.lock
+2026-12-12 09:58:13 [INFO] [verifikasi.sh] Integritas valid (checksum cocok): backup_siakad_20261212_095813_uH9Gie.tar.gz
+2026-12-12 09:58:14 [INFO] [backup.sh] Arsip dan manifest berhasil dibuat & terverifikasi: /tmp/tmp.CpI28Ph1l2/backup/backup_siakad_20261212_095813_uH9Gie.tar.gz (4.0K)
+2026-12-12 09:58:14 [INFO] [laporan.sh] laporan dicatat: BERHASIL exit=0 arsip=backup_siakad_20261212_095813_uH9Gie.tar.gz
+/tmp/tmp.CpI28Ph1l2/backup/backup_siakad_20261212_095813_srA4vv.tar.gz: OK
+/tmp/tmp.CpI28Ph1l2/backup/backup_siakad_20261212_095813_srA4vv.tar.gz.sha256: OK
+2026-12-12 09:58:14 [INFO] [verifikasi.sh] Integritas valid (checksum cocok): backup_siakad_20261212_095813_uH9Gie.tar.gz
+LULUS A2-P2
+
+[A2-N1] Tujuan tanpa izin tulis
+2026-12-12 09:58:14 [INFO] [validasi.sh] validasi OK: sumber=/tmp/tmp.CpI28Ph1l2/sumber tujuan=/tmp/tmp.CpI28Ph1l2/tujuan-ro
+2026-12-12 09:58:14 [INFO] [backup.sh] lock diperoleh: /tmp/tmp.CpI28Ph1l2/backup.lock
+2026-12-12 09:58:14 [ERROR] [backup.sh] tujuan tidak dapat ditulis: /tmp/tmp.CpI28Ph1l2/tujuan-ro (exit 3)
+2026-12-12 09:58:14 [INFO] [laporan.sh] laporan dicatat: GAGAL exit=3 arsip=- (tidak ditemukan)
+Exit aktual: 3 | Harapan: 3
+2026-12-12 09:58:14 | GAGAL | exit=3 | - (tidak ditemukan) | BELUM DIJALANKAN | - | tujuan tidak dapat ditulis
+LULUS A2-N1
+
+[A2-N2] Sumber tidak ditemukan
+2026-12-12 09:58:14 [ERROR] [validasi.sh] sumber tidak ditemukan: /tmp/tmp.CpI28Ph1l2/sumber-tidak-ada (exit 2)
+2026-12-12 09:58:14 [ERROR] [backup.sh] validasi gagal dengan kode 2
+2026-12-12 09:58:14 [INFO] [laporan.sh] laporan dicatat: GAGAL exit=2 arsip=- (tidak ditemukan)
+Exit aktual: 2 | Harapan: 2
+2026-12-12 09:58:14 | GAGAL | exit=2 | - (tidak ditemukan) | BELUM DIJALANKAN | - | validasi input gagal
+LULUS A2-N2
+
+Ringkasan A2: 4 skenario lulus.
+Exit tes resmi: 0
+Bukti backup aktual dan Docker: /home/shabrina/final-project_sistem-operasi/evidence/demo/20261212-095811-4199/integrasi.txt

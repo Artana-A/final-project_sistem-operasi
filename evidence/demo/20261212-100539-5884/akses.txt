@@ -1,0 +1,30 @@
+
+=== akses | c6ce180c05b6904debaf9e595e2839e6daf3865b ===
+Data dummy siap di /tmp/siakad-akses.G0uebb/pso-data
+2026-12-12 10:05:39 [INFO] [validasi.sh] validasi OK: sumber=/tmp/siakad-akses.G0uebb/sumber tujuan=/tmp/siakad-akses.G0uebb/backup
+2026-12-12 10:05:39 [INFO] [backup.sh] lock diperoleh: /tmp/siakad-akses.G0uebb/output/backup.lock
+2026-12-12 10:05:40 [INFO] [verifikasi.sh] Integritas valid (checksum cocok): backup_siakad_20261212_100540_NeVs3u.tar.gz
+2026-12-12 10:05:40 [INFO] [backup.sh] Arsip dan manifest berhasil dibuat & terverifikasi: /tmp/siakad-akses.G0uebb/backup/backup_siakad_20261212_100540_NeVs3u.tar.gz (4.0K)
+2026-12-12 10:05:40 [INFO] [laporan.sh] laporan dicatat: BERHASIL exit=0 arsip=backup_siakad_20261212_100540_NeVs3u.tar.gz
+drwx--x--x 6 shabrina shabrina 120 Dec 12 10:05 /tmp/siakad-akses.G0uebb
+drwx------ 2 shabrina shabrina  80 Dec 12 10:05 /tmp/siakad-akses.G0uebb/backup
+-rw------- 1 shabrina shabrina 359 Dec 12 10:05 /tmp/siakad-akses.G0uebb/backup/backup_siakad_20261212_100540_NeVs3u.tar.gz
+-rw------- 1 shabrina shabrina 110 Dec 12 10:05 /tmp/siakad-akses.G0uebb/backup/backup_siakad_20261212_100540_NeVs3u.tar.gz.sha256
+uid=1000(shabrina) gid=1000(shabrina) groups=1000(shabrina),4(adm),24(cdrom),27(sudo),30(dip),46(plugdev),100(users),101(lxd),107(docker)
+db/
+db/dump_database.sql
+nginx_dummy/
+nginx_dummy/nginx.conf
+siakad_dummy/
+siakad_dummy/index.html
+Exit pemilik: 0
+uid=1001(uji_pso) gid=1001(uji_pso) groups=1001(uji_pso),100(users)
+drwx------ 2 shabrina shabrina 80 Dec 12 10:05 /tmp/siakad-akses.G0uebb/backup
+tar (child): /tmp/siakad-akses.G0uebb/backup/backup_siakad_20261212_100540_NeVs3u.tar.gz: Cannot open: Permission denied
+tar (child): Error is not recoverable: exiting now
+
+gzip: stdin: unexpected end of file
+tar: Child returned status 2
+tar: Error is not recoverable: exiting now
+Exit akun kedua: 2
+tar (child): /tmp/siakad-akses.G0uebb/backup/backup_siakad_20261212_100540_NeVs3u.tar.gz: Cannot open: Permission denied

@@ -1,0 +1,6 @@
+a1: exit runner 0
+a2: exit runner 0
+a3: exit runner 0
+a4: exit runner 0
+a5: exit runner 0
+integrasi: exit runner 0

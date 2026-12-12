@@ -1,0 +1,43 @@
+
+=== a1 | c6ce180c05b6904debaf9e595e2839e6daf3865b ===
+Data dummy siap di /home/shabrina/final-project_sistem-operasi/output/demo/20261212-095811-4199/a1/home/pso-data
+$ bash tests/anggota1_validasi.sh
+[A1-P1] sumber dan tujuan valid (harapan: 0)
+$ ./scripts/validasi.sh /home/shabrina/final-project_sistem-operasi/output/demo/20261212-095811-4199/a1/home/pso-data/sumber /home/shabrina/final-project_sistem-operasi/output/demo/20261212-095811-4199/a1/home/pso-data/backup
+2026-12-12 09:58:12 [INFO] [validasi.sh] validasi OK: sumber=/home/shabrina/final-project_sistem-operasi/output/demo/20261212-095811-4199/a1/home/pso-data/sumber tujuan=/home/shabrina/final-project_sistem-operasi/output/demo/20261212-095811-4199/a1/home/pso-data/backup
+exit status: 0
+
+[A1-N1] sumber tidak ada (harapan: 2)
+$ ./scripts/validasi.sh /tidak/ada /home/shabrina/final-project_sistem-operasi/output/demo/20261212-095811-4199/a1/home/pso-data/backup
+2026-12-12 09:58:12 [ERROR] [validasi.sh] sumber tidak ditemukan: /tidak/ada (exit 2)
+exit status: 2
+
+[A1-N2] tanpa parameter (harapan: 2)
+$ ./scripts/validasi.sh
+Pemakaian: ./scripts/validasi.sh <sumber> <tujuan>
+2026-12-12 09:58:12 [ERROR] [validasi.sh] jumlah parameter salah: diterima 0, seharusnya 2 (exit 2)
+exit status: 2
+
+[A1-N3] sumber berupa file (harapan: 2)
+$ ./scripts/validasi.sh /home/shabrina/final-project_sistem-operasi/output/demo/20261212-095811-4199/a1/home/pso-data/sumber/siakad_dummy/index.html /home/shabrina/final-project_sistem-operasi/output/demo/20261212-095811-4199/a1/home/pso-data/backup
+2026-12-12 09:58:12 [ERROR] [validasi.sh] sumber bukan direktori: /home/shabrina/final-project_sistem-operasi/output/demo/20261212-095811-4199/a1/home/pso-data/sumber/siakad_dummy/index.html (exit 2)
+exit status: 2
+
+[A1-N4] sumber kosong (harapan: 2)
+$ ./scripts/validasi.sh /tmp/pso-kosong /home/shabrina/final-project_sistem-operasi/output/demo/20261212-095811-4199/a1/home/pso-data/backup
+2026-12-12 09:58:12 [ERROR] [validasi.sh] sumber kosong, tidak ada yang bisa di-backup: /tmp/pso-kosong (exit 2)
+exit status: 2
+
+[A1-N5] tujuan tidak ada (harapan: 2)
+$ ./scripts/validasi.sh /home/shabrina/final-project_sistem-operasi/output/demo/20261212-095811-4199/a1/home/pso-data/sumber /tidak/ada/tujuan
+2026-12-12 09:58:12 [ERROR] [validasi.sh] tujuan tidak ditemukan: /tidak/ada/tujuan (exit 2)
+exit status: 2
+
+[A1-N6] sumber tanpa izin akses (harapan: 2)
+$ ./scripts/validasi.sh /tmp/pso-terkunci /home/shabrina/final-project_sistem-operasi/output/demo/20261212-095811-4199/a1/home/pso-data/backup
+2026-12-12 09:58:12 [ERROR] [validasi.sh] sumber tidak bisa diakses (permission): /tmp/pso-terkunci (exit 2)
+exit status: 2
+
+(kondisi uji dibersihkan)
+Exit tes resmi: 0
+Kode per skenario: 0,2,2,2,2,2,2 | Harapan: 0,2,2,2,2,2,2
