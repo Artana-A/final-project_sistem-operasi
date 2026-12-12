@@ -1,0 +1,76 @@
+
+=== a4 | c6ce180c05b6904debaf9e595e2839e6daf3865b ===
+$ bash tests/anggota4_restore.sh
+
+=== T1 (+) Restore arsip asli ===
+$ /home/shabrina/final-project_sistem-operasi/output/demo/20261212-095811-4199/a4/workspace/scripts/restore.sh /tmp/tmp.uBpQaN6pyj/backup/backup_siakad_20261212_095815.tar.gz /tmp/tmp.uBpQaN6pyj/restore-ok
+2026-12-12 09:58:15 [INFO] [verifikasi.sh] Integritas valid (checksum cocok): backup_siakad_20261212_095815.tar.gz
+2026-12-12 09:58:15 [INFO] [restore.sh] Restore OK: arsip=backup_siakad_20261212_095815.tar.gz tujuan=/tmp/tmp.uBpQaN6pyj/restore-ok
+Exit status: 0 (diharapkan: 0)
+HASIL: LULUS
+
+=== T1b (+) Isi hasil restore identik dengan sumber ===
+$ diff -r -- /tmp/tmp.uBpQaN6pyj/sumber /tmp/tmp.uBpQaN6pyj/restore-ok
+Exit status: 0 (diharapkan: 0)
+HASIL: LULUS
+
+=== T2 (-) Arsip rusak ditolak ===
+$ /home/shabrina/final-project_sistem-operasi/output/demo/20261212-095811-4199/a4/workspace/scripts/restore.sh /tmp/tmp.uBpQaN6pyj/rusak/backup_siakad_20261212_095815.tar.gz /tmp/tmp.uBpQaN6pyj/restore-gagal
+2026-12-12 09:58:16 [ERROR] [verifikasi.sh] Checksum tidak cocok / arsip berpotensi berubah: backup_siakad_20261212_095815.tar.gz
+2026-12-12 09:58:16 [ERROR] [restore.sh] Checksum tidak cocok, arsip rusak/berubah, restore ditolak: backup_siakad_20261212_095815.tar.gz (exit 5)
+Exit status: 5 (diharapkan: 5)
+HASIL: LULUS
+
+=== T2b (-) Folder tujuan tetap kosong ===
+$ folder_kosong /tmp/tmp.uBpQaN6pyj/restore-gagal
+Exit status: 0 (diharapkan: 0)
+HASIL: LULUS
+
+=== T3 (-) Manifest hilang ditolak ===
+$ /home/shabrina/final-project_sistem-operasi/output/demo/20261212-095811-4199/a4/workspace/scripts/restore.sh /tmp/tmp.uBpQaN6pyj/manifest-hilang/backup_siakad_20261212_095815.tar.gz /tmp/tmp.uBpQaN6pyj/restore-t3
+2026-12-12 09:58:16 [ERROR] [verifikasi.sh] File checksum tidak ada atau tidak dapat dibaca: /tmp/tmp.uBpQaN6pyj/manifest-hilang/backup_siakad_20261212_095815.tar.gz.sha256
+2026-12-12 09:58:16 [ERROR] [restore.sh] File checksum tidak tersedia, restore ditolak: backup_siakad_20261212_095815.tar.gz (exit 5)
+Exit status: 5 (diharapkan: 5)
+HASIL: LULUS
+
+=== T4 (-) Arsip tidak ada ===
+$ /home/shabrina/final-project_sistem-operasi/output/demo/20261212-095811-4199/a4/workspace/scripts/restore.sh /tmp/tmp.uBpQaN6pyj/arsip-tidak-ada.tar.gz /tmp/tmp.uBpQaN6pyj/restore-t4
+2026-12-12 09:58:16 [ERROR] [restore.sh] arsip tidak ditemukan: /tmp/tmp.uBpQaN6pyj/arsip-tidak-ada.tar.gz (exit 2)
+Exit status: 2 (diharapkan: 2)
+HASIL: LULUS
+
+=== T5 (-) Tanpa parameter ===
+$ /home/shabrina/final-project_sistem-operasi/output/demo/20261212-095811-4199/a4/workspace/scripts/restore.sh
+Pemakaian: /home/shabrina/final-project_sistem-operasi/output/demo/20261212-095811-4199/a4/workspace/scripts/restore.sh <file_arsip.tar.gz> [folder_tujuan]
+2026-12-12 09:58:16 [ERROR] [restore.sh] Jumlah parameter salah: diterima 0, seharusnya 1 atau 2 (exit 2)
+Exit status: 2 (diharapkan: 2)
+HASIL: LULUS
+
+=== T6 (-) Tujuan tidak dapat ditulis ===
+$ /home/shabrina/final-project_sistem-operasi/output/demo/20261212-095811-4199/a4/workspace/scripts/restore.sh /tmp/tmp.uBpQaN6pyj/backup/backup_siakad_20261212_095815.tar.gz /tmp/tmp.uBpQaN6pyj/tujuan-ro
+2026-12-12 09:58:16 [INFO] [verifikasi.sh] Integritas valid (checksum cocok): backup_siakad_20261212_095815.tar.gz
+2026-12-12 09:58:16 [ERROR] [restore.sh] Tujuan tidak dapat digunakan: /tmp/tmp.uBpQaN6pyj/tujuan-ro (exit 3)
+Exit status: 3 (diharapkan: 3)
+HASIL: LULUS
+
+=== T7 (-) verifikasi.sh tidak tersedia ===
+$ /tmp/tmp.uBpQaN6pyj/tanpa-verifikasi/restore.sh /tmp/tmp.uBpQaN6pyj/backup/backup_siakad_20261212_095815.tar.gz /tmp/tmp.uBpQaN6pyj/restore-t7
+2026-12-12 09:58:16 [ERROR] [restore.sh] verifikasi.sh tidak ditemukan atau tidak dapat dijalankan: /tmp/tmp.uBpQaN6pyj/tanpa-verifikasi/verifikasi.sh (exit 1)
+Exit status: 1 (diharapkan: 1)
+HASIL: LULUS
+
+=== Isi log uji ===
+2026-12-12 09:58:15 [INFO] [verifikasi.sh] Integritas valid (checksum cocok): backup_siakad_20261212_095815.tar.gz
+2026-12-12 09:58:15 [INFO] [restore.sh] Restore OK: arsip=backup_siakad_20261212_095815.tar.gz tujuan=/tmp/tmp.uBpQaN6pyj/restore-ok
+2026-12-12 09:58:16 [ERROR] [verifikasi.sh] Checksum tidak cocok / arsip berpotensi berubah: backup_siakad_20261212_095815.tar.gz
+2026-12-12 09:58:16 [ERROR] [restore.sh] Checksum tidak cocok, arsip rusak/berubah, restore ditolak: backup_siakad_20261212_095815.tar.gz (exit 5)
+2026-12-12 09:58:16 [ERROR] [verifikasi.sh] File checksum tidak ada atau tidak dapat dibaca: /tmp/tmp.uBpQaN6pyj/manifest-hilang/backup_siakad_20261212_095815.tar.gz.sha256
+2026-12-12 09:58:16 [ERROR] [restore.sh] File checksum tidak tersedia, restore ditolak: backup_siakad_20261212_095815.tar.gz (exit 5)
+2026-12-12 09:58:16 [ERROR] [restore.sh] arsip tidak ditemukan: /tmp/tmp.uBpQaN6pyj/arsip-tidak-ada.tar.gz (exit 2)
+2026-12-12 09:58:16 [ERROR] [restore.sh] Jumlah parameter salah: diterima 0, seharusnya 1 atau 2 (exit 2)
+2026-12-12 09:58:16 [INFO] [verifikasi.sh] Integritas valid (checksum cocok): backup_siakad_20261212_095815.tar.gz
+2026-12-12 09:58:16 [ERROR] [restore.sh] Tujuan tidak dapat digunakan: /tmp/tmp.uBpQaN6pyj/tujuan-ro (exit 3)
+2026-12-12 09:58:16 [ERROR] [restore.sh] verifikasi.sh tidak ditemukan atau tidak dapat dijalankan: /tmp/tmp.uBpQaN6pyj/tanpa-verifikasi/verifikasi.sh (exit 1)
+
+=== RINGKASAN: 9 lulus, 0 gagal ===
+Exit tes resmi: 0

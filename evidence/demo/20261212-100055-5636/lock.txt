@@ -1,0 +1,26 @@
+
+=== lock | c6ce180c05b6904debaf9e595e2839e6daf3865b ===
+Data dummy siap di /home/shabrina/final-project_sistem-operasi/output/demo/20261212-100055-5636/lock/pso-data
+    PID    PPID STAT     ELAPSED COMMAND
+   5665    5653 S+         00:00 bash ./scripts/backup.sh /home/shabrina/final-project_sistem-operasi/output/demo/20261212-100055-5636/lock/sumber /home/shabrina/final-project_sistem-operasi/output/demo/20261212-100055-5636/lock/backup
+2026-12-12 10:00:57 [INFO] [validasi.sh] validasi OK: sumber=/home/shabrina/final-project_sistem-operasi/output/demo/20261212-100055-5636/lock/sumber tujuan=/home/shabrina/final-project_sistem-operasi/output/demo/20261212-100055-5636/lock/backup
+2026-12-12 10:00:57 [ERROR] [backup.sh] lock aktif, proses backup lain sedang berjalan (exit 6)
+2026-12-12 10:00:57 [INFO] [laporan.sh] laporan dicatat: GAGAL exit=6 arsip=- (tidak ditemukan)
+2026-12-12 10:01:02 [INFO] [validasi.sh] validasi OK: sumber=/home/shabrina/final-project_sistem-operasi/output/demo/20261212-100055-5636/lock/sumber tujuan=/home/shabrina/final-project_sistem-operasi/output/demo/20261212-100055-5636/lock/backup
+2026-12-12 10:01:02 [INFO] [backup.sh] lock diperoleh: /home/shabrina/final-project_sistem-operasi/output/demo/20261212-100055-5636/lock/output/backup.lock
+2026-12-12 10:01:06 [INFO] [verifikasi.sh] Integritas valid (checksum cocok): backup_siakad_20261212_100102_A1CAfY.tar.gz
+2026-12-12 10:01:06 [INFO] [backup.sh] Arsip dan manifest berhasil dibuat & terverifikasi: /home/shabrina/final-project_sistem-operasi/output/demo/20261212-100055-5636/lock/backup/backup_siakad_20261212_100102_A1CAfY.tar.gz (65M)
+2026-12-12 10:01:06 [INFO] [laporan.sh] laporan dicatat: BERHASIL exit=0 arsip=backup_siakad_20261212_100102_A1CAfY.tar.gz
+/home/shabrina/final-project_sistem-operasi/output/demo/20261212-100055-5636/lock/backup/backup_siakad_20261212_100102_A1CAfY.tar.gz
+Exit pertama=0 kedua=6 ulang=0 (harapan 0,6,0)
+2026-12-12 10:00:56 [INFO] [validasi.sh] validasi OK: sumber=/home/shabrina/final-project_sistem-operasi/output/demo/20261212-100055-5636/lock/sumber tujuan=/home/shabrina/final-project_sistem-operasi/output/demo/20261212-100055-5636/lock/backup
+2026-12-12 10:00:57 [INFO] [backup.sh] lock diperoleh: /home/shabrina/final-project_sistem-operasi/output/demo/20261212-100055-5636/lock/output/backup.lock
+2026-12-12 10:01:02 [INFO] [verifikasi.sh] Integritas valid (checksum cocok): backup_siakad_20261212_100057_h7dYpK.tar.gz
+2026-12-12 10:01:02 [INFO] [backup.sh] Arsip dan manifest berhasil dibuat & terverifikasi: /home/shabrina/final-project_sistem-operasi/output/demo/20261212-100055-5636/lock/backup/backup_siakad_20261212_100057_h7dYpK.tar.gz (65M)
+2026-12-12 10:01:02 [INFO] [laporan.sh] laporan dicatat: BERHASIL exit=0 arsip=backup_siakad_20261212_100057_h7dYpK.tar.gz
+/home/shabrina/final-project_sistem-operasi/output/demo/20261212-100055-5636/lock/backup/backup_siakad_20261212_100057_h7dYpK.tar.gz
+# Laporan Backup SIAKAD Dummy: waktu | status | exit | arsip | verifikasi | ukuran | keterangan
+2026-12-12 10:00:57 | GAGAL | exit=6 | - (tidak ditemukan) | BELUM DIJALANKAN | - | gagal mengambil lock
+2026-12-12 10:01:02 | BERHASIL | exit=0 | backup_siakad_20261212_100057_h7dYpK.tar.gz | COCOK | 67120481 B | backup dan verifikasi selesai
+2026-12-12 10:01:06 | BERHASIL | exit=0 | backup_siakad_20261212_100102_A1CAfY.tar.gz | COCOK | 67120481 B | backup dan verifikasi selesai
+2026-12-12 10:00:57 | GAGAL | exit=6 | - (tidak ditemukan) | BELUM DIJALANKAN | - | gagal mengambil lock

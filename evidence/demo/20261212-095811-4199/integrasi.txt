@@ -1,0 +1,35 @@
+
+=== integrasi | c6ce180c05b6904debaf9e595e2839e6daf3865b ===
+Data dummy siap di /home/shabrina/final-project_sistem-operasi/output/demo/20261212-095811-4199/integrasi/pso-data
+[1] Validasi dan backup aktual
+2026-12-12 09:58:30 [INFO] [validasi.sh] validasi OK: sumber=/home/shabrina/final-project_sistem-operasi/output/demo/20261212-095811-4199/integrasi/sumber tujuan=/home/shabrina/final-project_sistem-operasi/output/demo/20261212-095811-4199/integrasi/backup
+2026-12-12 09:58:30 [INFO] [backup.sh] lock diperoleh: /home/shabrina/final-project_sistem-operasi/output/demo/20261212-095811-4199/integrasi/output/backup.lock
+2026-12-12 09:58:30 [INFO] [verifikasi.sh] Integritas valid (checksum cocok): backup_siakad_20261212_095830_KK38tI.tar.gz
+2026-12-12 09:58:30 [INFO] [backup.sh] Arsip dan manifest berhasil dibuat & terverifikasi: /home/shabrina/final-project_sistem-operasi/output/demo/20261212-095811-4199/integrasi/backup/backup_siakad_20261212_095830_KK38tI.tar.gz (4.0K)
+2026-12-12 09:58:30 [INFO] [laporan.sh] laporan dicatat: BERHASIL exit=0 arsip=backup_siakad_20261212_095830_KK38tI.tar.gz
+[2] Verifikasi salinan berubah
+2026-12-12 09:58:30 [ERROR] [verifikasi.sh] Checksum tidak cocok / arsip berpotensi berubah: backup_siakad_20261212_095830_KK38tI.tar.gz
+Exit verifikasi salinan: 4 (harapan 4)
+[3] Restore arsip asli, tolak salinan berubah dan tujuan terisi
+2026-12-12 09:58:30 [INFO] [verifikasi.sh] Integritas valid (checksum cocok): backup_siakad_20261212_095830_KK38tI.tar.gz
+2026-12-12 09:58:30 [INFO] [restore.sh] Restore OK: arsip=backup_siakad_20261212_095830_KK38tI.tar.gz tujuan=/home/shabrina/final-project_sistem-operasi/output/demo/20261212-095811-4199/integrasi/restore
+Exit diff: 0
+2026-12-12 09:58:31 [ERROR] [verifikasi.sh] Checksum tidak cocok / arsip berpotensi berubah: backup_siakad_20261212_095830_KK38tI.tar.gz
+2026-12-12 09:58:31 [ERROR] [restore.sh] Checksum tidak cocok, arsip rusak/berubah, restore ditolak: backup_siakad_20261212_095830_KK38tI.tar.gz (exit 5)
+Exit restore salinan: 5 (harapan 5)
+Tujuan restore rusak kosong.
+2026-12-12 09:58:31 [INFO] [verifikasi.sh] Integritas valid (checksum cocok): backup_siakad_20261212_095830_KK38tI.tar.gz
+2026-12-12 09:58:31 [ERROR] [restore.sh] Tujuan restore harus kosong: /home/shabrina/final-project_sistem-operasi/output/demo/20261212-095811-4199/integrasi/restore-terisi (exit 3)
+Exit restore ke tujuan terisi: 3 (harapan 3)
+Data lama tetap utuh
+[A5-D-P / A5-D-N] Uji laporan dari backup aktual
+2026-12-12 09:58:30 | BERHASIL | exit=0 | backup_siakad_20261212_095830_KK38tI.tar.gz | COCOK | 360 B | backup dan verifikasi selesai
+0b75ac587bda8645550e6e56889d7be710dec474f312741004d8247cdf5136ba  /home/shabrina/final-project_sistem-operasi/output/demo/20261212-095811-4199/integrasi/output/laporan.txt
+2026-12-12 09:58:31 [INFO] [docker_laporan.sh] [BACA] container (alpine:3.20) membaca laporan via bind mount read-only
+# Laporan Backup SIAKAD Dummy: waktu | status | exit | arsip | verifikasi | ukuran | keterangan
+2026-12-12 09:58:30 | BERHASIL | exit=0 | backup_siakad_20261212_095830_KK38tI.tar.gz | COCOK | 360 B | backup dan verifikasi selesai
+2026-12-12 09:58:33 [INFO] [docker_laporan.sh] [TULIS] container mencoba menulis ke mount read-only (harus ditolak)
+pesan container: sh: can't create /data/laporan.txt: Read-only file system
+2026-12-12 09:58:35 [INFO] [docker_laporan.sh] penulisan DITOLAK read-only (exit container=1), checksum laporan.txt tidak berubah
+Exit baca container: 0 (dikonfirmasi docker_laporan.sh)
+0b75ac587bda8645550e6e56889d7be710dec474f312741004d8247cdf5136ba  /home/shabrina/final-project_sistem-operasi/output/demo/20261212-095811-4199/integrasi/output/laporan.txt
